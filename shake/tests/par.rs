@@ -74,3 +74,16 @@ fn digest_xof_many_rejects_unequal_messages() {
     let mut outs = [[0u8; 32]; 2];
     Shake256::digest_xof_many(&msgs, &mut outs);
 }
+
+/// A message whose parts total more than `usize::MAX` bytes must be refused,
+/// not hashed with a wrapped length. Reachable only on 32-bit targets, where
+/// 4096 views of one 1 MiB buffer total 4 GiB.
+#[test]
+#[cfg(target_pointer_width = "32")]
+#[should_panic(expected = "message length must fit in usize")]
+fn digest_xof_many_rejects_message_longer_than_usize() {
+    let buf = vec![0x42u8; 1 << 20];
+    let msg: Vec<&[u8]> = vec![&buf[..]; 4096];
+    let mut outs = [[0u8; 32]; 1];
+    Shake256::digest_xof_many(&[msg], &mut outs);
+}

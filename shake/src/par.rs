@@ -23,8 +23,10 @@ impl<const RATE: usize> Shake<RATE> {
     /// parallel width; a final partial group is padded with unused lanes.
     ///
     /// # Panics
-    /// If `messages` and `outputs` differ in length, or if the messages or
-    /// the outputs are not all of equal length.
+    /// If `messages` and `outputs` differ in length, if the messages or the
+    /// outputs are not all of equal length, or if a message's total length
+    /// does not fit in `usize` (possible on 32-bit targets when parts repeat
+    /// one slice).
     pub fn digest_xof_many<M, P, O>(messages: &[M], outputs: &mut [O])
     where
         M: AsRef<[P]>,
@@ -89,7 +91,10 @@ impl<const RATE: usize> Shake<RATE> {
 }
 
 fn message_len<P: AsRef<[u8]>>(parts: &[P]) -> usize {
-    parts.iter().map(|p| p.as_ref().len()).sum()
+    parts
+        .iter()
+        .try_fold(0usize, |len, p| len.checked_add(p.as_ref().len()))
+        .expect("message length must fit in usize")
 }
 
 /// No-op sponge for [`SpongeCursor`]: lanes are permuted together once
