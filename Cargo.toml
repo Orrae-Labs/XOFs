@@ -51,3 +51,7 @@ trivial_numeric_casts = "warn"
 unsafe_code = "forbid"
 unused_lifetimes = "warn"
 unused_qualifications = "warn"
+
+[patch.crates-io]
+# TEMP (Orrae Labs fork only, drop before proposing upstream): unreleased keccak 0.3.
+keccak = { git = "https://github.com/Orrae-Labs/sponges", branch = "keccak-x86-avx512" }
