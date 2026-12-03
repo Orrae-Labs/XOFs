@@ -151,6 +151,7 @@ version = "0.1.0"
 dependencies = [
  "digest",
  "hex-literal",
+ "hybrid-array",
  "keccak",
  "sponge-cursor",
 ]
