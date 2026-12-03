@@ -18,6 +18,9 @@ use digest::{
 use keccak::{Keccak, State1600};
 use sponge_cursor::SpongeCursor;
 
+#[cfg(feature = "parallel")]
+mod par;
+
 /// SHAKE128 hasher.
 pub type Shake128 = Shake<168>;
 /// SHAKE256 hasher.

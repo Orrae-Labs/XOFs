@@ -16,6 +16,7 @@ description = "Implementation of the SHAKE family of extendable-output functions
 digest = { version = "0.11", default-features = false }
 sponge-cursor = "0.1"
 keccak = "0.2"
+hybrid-array = { version = "0.4", optional = true }
 
 [dev-dependencies]
 digest = { version = "0.11", default-features = false, features = ["dev"] }
@@ -25,6 +26,7 @@ hex-literal = "1"
 default = ["alloc"]
 alloc = ["digest/alloc"]
 zeroize = ["digest/zeroize", "sponge-cursor/zeroize"]
+parallel = ["keccak/parallel", "dep:hybrid-array"]
 
 [lints]
 workspace = true
