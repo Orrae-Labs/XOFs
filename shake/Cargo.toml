@@ -1,9 +1,9 @@
 [package]
 name = "shake"
-version = "0.1.0"
+version = "0.2.0-pre"
 authors = ["RustCrypto Developers"]
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.89"
 documentation = "https://docs.rs/shake"
 readme = "README.md"
 repository = "https://github.com/RustCrypto/XOFs"
@@ -15,7 +15,7 @@ description = "Implementation of the SHAKE family of extendable-output functions
 [dependencies]
 digest = { version = "0.11", default-features = false }
 sponge-cursor = "0.1"
-keccak = "0.2"
+keccak = "0.3.0-pre"
 hybrid-array = { version = "0.4", optional = true }
 
 [dev-dependencies]
