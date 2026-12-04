@@ -64,9 +64,9 @@ checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
 
 [[package]]
 name = "cpufeatures"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b2a41393f66f16b0823bb79094d54ac5fbd34ab292ddafb9a0456ac9f87d201"
+checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
 dependencies = [
  "libc",
 ]
@@ -86,7 +86,7 @@ version = "0.2.1"
 dependencies = [
  "digest",
  "hex-literal",
- "keccak",
+ "keccak 0.2.2",
  "sponge-cursor",
 ]
 
@@ -124,7 +124,7 @@ version = "0.5.1"
 dependencies = [
  "digest",
  "hex-literal",
- "keccak",
+ "keccak 0.2.2",
  "sponge-cursor",
 ]
 
@@ -140,6 +140,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "keccak"
+version = "0.3.0-pre"
+source = "git+https://github.com/Orrae-Labs/sponges?branch=keccak-x86-avx512#1a6b0cf74422a84f9ca37cbe96a8b1d0ac977423"
+dependencies = [
+ "cfg-if",
+ "cpufeatures",
+ "hybrid-array",
+]
+
+[[package]]
 name = "libc"
 version = "0.2.189"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -147,12 +157,12 @@ checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
 
 [[package]]
 name = "shake"
-version = "0.1.0"
+version = "0.2.0-pre"
 dependencies = [
  "digest",
  "hex-literal",
  "hybrid-array",
- "keccak",
+ "keccak 0.3.0-pre",
  "sponge-cursor",
 ]
 
@@ -171,7 +181,7 @@ version = "0.7.1"
 dependencies = [
  "digest",
  "hex-literal",
- "keccak",
+ "keccak 0.2.2",
  "sponge-cursor",
 ]
 

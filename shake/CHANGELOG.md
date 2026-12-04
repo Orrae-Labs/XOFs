@@ -5,10 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 0.2.0 (UNRELEASED)
 ### Added
 - `parallel` feature with `Shake::digest_xof_many`, which hashes many
   equal-length messages on the parallel Keccak backends
+
+### Changed
+- `keccak` 0.3, which brings the x86 parallel backends; MSRV is 1.89
 
 ## 0.1.0 (2026-05-15)
 - Changed repository from [RustCrypto/hashes] to [RustCrypto/XOFs] ([#2])
