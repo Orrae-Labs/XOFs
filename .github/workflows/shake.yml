@@ -23,7 +23,7 @@ jobs:
     strategy:
       matrix:
         rust:
-          - 1.85.0
+          - 1.89.0
           - stable
         target:
           - thumbv7em-none-eabi
@@ -43,7 +43,7 @@ jobs:
     strategy:
       matrix:
         rust:
-          - 1.85.0
+          - 1.89.0
           - stable
     steps:
       - uses: actions/checkout@v7
